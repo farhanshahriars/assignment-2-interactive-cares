@@ -1,0 +1,150 @@
+Assignment 2 Farhan Shahriar
+Topic - SQL
+
+1. Recyclable and Low Fat Products (https://leetcode.com/problems/recyclable-and-low-fat-products/?envType=study-plan-v2)
+
+Solution:
+
+SELECT product_id
+FROM Products
+WHERE low_fats = 'Y' AND recyclable = 'Y';
+
+
+2. Big Countries (https://leetcode.com/problems/big-countries/submissions/1918754939/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT name, population, area
+FROM World
+WHERE area >= 3000000 OR population >= 25000000;
+
+
+3. Customer Who Visited but Did Not Make Any Transactions (https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/submissions/1918782744/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT customer_id, COUNT(*) AS count_no_trans
+FROM Visits
+LEFT JOIN Transactions ON Visits.visit_id = Transactions.visit_id
+WHERE Transactions.transaction_id IS NULL
+GROUP BY customer_id;
+
+
+4. Employee Bonus (https://leetcode.com/problems/employee-bonus/submissions/1918890102/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT Employee.name, Bonus.bonus
+FROM Employee
+LEFT JOIN Bonus ON Employee.empId = Bonus.empId
+WHERE Bonus.bonus < 1000 OR Bonus.bonus IS NULL;
+
+
+5. Percentage of Users Attended a Contest (https://leetcode.com/problems/percentage-of-users-attended-a-contest/submissions/1919933992/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT contest_id, ROUND(COUNT(user_id) * 100.0 / (SELECT COUNT(*) FROM Users), 2) AS percentage
+FROM Register
+GROUP BY contest_id
+ORDER BY percentage DESC, contest_id ASC;
+
+
+6. Not Boring Movies (https://leetcode.com/problems/not-boring-movies/submissions/1919944807/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT *
+FROM Cinema
+WHERE id % 2 = 1 AND description != 'boring'
+ORDER BY rating DESC;
+
+
+7. Number of Unique Subjects Taught By Each Teacher (https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/submissions/1919959431/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT teacher_id, COUNT(DISTINCT subject_id) as cnt
+FROM Teacher
+GROUP BY teacher_id;
+
+
+8. Classes With At Least 5 Students (https://leetcode.com/problems/classes-with-at-least-5-students/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution: 
+
+SELECT class
+FROM Courses
+GROUP BY class
+HAVING COUNT(student) >= 5;
+
+
+9. The Number of Employees Which Report to Each Employee (https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/submissions/1920987159/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT e1.employee_id, e1.name, COUNT(e2.employee_id) AS reports_count, ROUND(AVG(e2.age)) AS average_age
+FROM Employees e1
+INNER JOIN Employees e2 ON e1.employee_id = e2.reports_to
+GROUP BY e1.employee_id, e1.name
+ORDER BY e1.employee_id;
+
+
+10. Triangle Judgement (https://leetcode.com/problems/triangle-judgement/submissions/1920990430/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT x, y, z,
+CASE 
+    WHEN x + y > z AND x + z > y AND y + z > x THEN 'Yes'
+    ELSE 'No'
+END AS triangle
+FROM Triangle;
+
+
+11. Employees Whose Manager Left the Company (https://leetcode.com/problems/employees-whose-manager-left-the-company/submissions/1920994163/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT employee_id
+FROM Employees
+WHERE salary < 30000 AND manager_id is NOT NULL AND manager_id NOT IN (SELECT employee_id FROM Employees)
+ORDER BY employee_id;
+
+
+12. Restaurant Growth (https://leetcode.com/problems/restaurant-growth/submissions/1921001834/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+WITH daily_totals AS (
+    SELECT visited_on, SUM(amount) AS daily_amount
+    FROM Customer
+    GROUP BY visited_on
+)
+SELECT d1.visited_on, SUM(d2.daily_amount) AS amount, ROUND(AVG(d2.daily_amount), 2) AS average_amount
+FROM daily_totals d1
+CROSS JOIN daily_totals d2
+WHERE d2.visited_on BETWEEN DATE_SUB(d1.visited_on, INTERVAL 6 DAY) AND d1.visited_on
+GROUP BY d1.visited_on
+HAVING COUNT(*) = 7
+ORDER BY d1.visited_on;
+
+
+13. Fix Names in a Table (https://leetcode.com/problems/fix-names-in-a-table/submissions/1921032371/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT user_id, CONCAT(UPPER(LEFT(name, 1)), LOWER(SUBSTRING(name, 2))) AS name
+FROM Users
+ORDER BY user_id;
+
+
+14. Patients With a Condition (https://leetcode.com/problems/patients-with-a-condition/submissions/1921096066/?envType=study-plan-v2&envId=top-sql-50)
+
+Solution:
+
+SELECT patient_id, patient_name, conditions
+FROM Patients
+WHERE CONCAT(' ', conditions, ' ') LIKE '% DIAB1%';
+
+
